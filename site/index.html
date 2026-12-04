@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Anisaki — Anime, Türkçe altyazıyla</title>
+<meta name="description" content="Anisaki: Windows, Android telefon ve Android TV için anime uygulaması. Kaynağı kendisi bulur, İngilizce altyazıyı cihazında yapay zekâyla Türkçeye çevirir." />
+<link rel="icon" href="img/icon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@700;900&display=swap" />
+<style>
+  /* Anisaki's own look: graphite, white accent, amber only where the AI translation is meant */
+  :root {
+    --bg: #08080b; --bg-2: #0d0d12; --surface: #15151b; --surface-2: #1d1d25; --surface-3: #272731;
+    --ink: #f3f3f6; --muted: #9a9aa8; --faint: #6b6b78; --line: rgba(255,255,255,.08); --line-2: rgba(255,255,255,.14);
+    --ai: #fbbf24; --good: #4ade80;
+    --display: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --jp: 'Noto Sans JP', 'Yu Gothic UI', sans-serif;
+    --r: 14px; --r-lg: 22px; --max: 1160px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--display); letter-spacing: -.02em; margin: 0; }
+  p { margin: 0; }
+  .wrap { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+  .muted { color: var(--muted); }
+  .eyebrow { font: 700 .74rem var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+
+  /* top bar */
+  header.top { position: sticky; top: 0; z-index: 20; background: rgba(8,8,11,.82); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 1.15rem var(--display); }
+  .seal { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, #fff, #e6e9f0); color: #0b0b0f; display: grid; place-items: center; font: 900 1.05rem var(--jp); }
+  nav.links { display: flex; gap: 22px; margin-left: auto; }
+  nav.links a { text-decoration: none; color: var(--muted); font: 600 .9rem var(--display); transition: color .15s; }
+  nav.links a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 9px; padding: 12px 22px; border-radius: 999px; font: 700 .95rem var(--display); text-decoration: none; border: 1px solid transparent; transition: transform .15s, background .15s, border-color .15s; cursor: pointer; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: var(--ink); color: #0b0b0f; }
+  .btn.primary:hover { background: #fff; }
+  .btn.ghost { border-color: var(--line-2); color: var(--ink); }
+  .btn.ghost:hover { border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.04); }
+  .btn.sm { padding: 8px 16px; font-size: .86rem; }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: 88px 0 40px; }
+  .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 760px; background: radial-gradient(ellipse 50% 45% at 70% 30%, rgba(255,255,255,.07), transparent 70%), radial-gradient(ellipse 35% 30% at 20% 10%, rgba(251,191,36,.06), transparent 70%); pointer-events: none; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: center; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 999px; font: 600 .8rem var(--display); color: var(--muted); }
+  .badge b { color: var(--ink); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ai); box-shadow: 0 0 12px var(--ai); }
+  .hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 1.02; font-weight: 800; margin: 22px 0 20px; text-wrap: balance; }
+  .hero h1 em { font-style: normal; color: var(--ai); }
+  .hero p.lead { font-size: 1.12rem; color: var(--muted); max-width: 520px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .platforms { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; color: var(--faint); font: 600 .86rem var(--display); }
+  .platforms span { display: inline-flex; align-items: center; gap: 7px; }
+  .platforms svg { width: 17px; height: 17px; }
+  .shot { position: relative; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 40px 120px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.02); }
+  .tv { position: relative; }
+  .tv .shot { transform: perspective(1400px) rotateY(-8deg) rotateX(2deg); transition: transform .6s ease; }
+  .tv:hover .shot { transform: perspective(1400px) rotateY(-3deg); }
+  .tv .stand { width: 26%; height: 10px; margin: 0 auto; border-radius: 0 0 10px 10px; background: linear-gradient(#22222b, #121218); }
+  .phone-float { position: absolute; width: 27%; right: -4%; bottom: -10%; border-radius: 22px; overflow: hidden; border: 6px solid #1b1b22; box-shadow: 0 30px 80px rgba(0,0,0,.7); }
+
+  section { padding: 96px 0; }
+  .head { max-width: 680px; margin-bottom: 44px; }
+  .head h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.12; font-weight: 800; margin: 12px 0 14px; }
+  .head p { color: var(--muted); font-size: 1.05rem; }
+
+  /* features */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 26px; transition: border-color .2s, transform .2s; }
+  .card:hover { border-color: var(--line-2); transform: translateY(-2px); }
+  .card .ic { width: 42px; height: 42px; border-radius: 12px; background: var(--surface-3); display: grid; place-items: center; margin-bottom: 18px; }
+  .card .ic svg { width: 21px; height: 21px; }
+  .card h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: .95rem; }
+  .card.ai { border-color: rgba(251,191,36,.25); background: linear-gradient(160deg, rgba(251,191,36,.07), var(--surface) 55%); }
+  .card.ai .ic { background: rgba(251,191,36,.14); color: var(--ai); }
+
+  /* steps */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; }
+  .step { position: relative; padding: 24px; border-radius: var(--r-lg); background: var(--bg-2); border: 1px solid var(--line); }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #0b0b0f; font: 800 .9rem var(--display); margin-bottom: 16px; }
+  .step h3 { font-size: 1.02rem; margin-bottom: 6px; }
+  .step p { color: var(--muted); font-size: .92rem; }
+
+  /* explainers */
+  .explain { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .explain.flip > :first-child { order: 2; }
+  .explain h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.12; font-weight: 800; margin: 12px 0 18px; }
+  .explain p + p { margin-top: 14px; }
+  .explain p { color: var(--muted); }
+  .explain p b { color: var(--ink); font-weight: 600; }
+  .pros { display: grid; gap: 10px; margin-top: 22px; padding: 0; list-style: none; }
+  .pros li { display: flex; gap: 11px; align-items: flex-start; color: var(--muted); font-size: .95rem; }
+  .pros li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: rgba(74,222,128,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234ade80' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat; }
+  .pros li.con::before { background: rgba(251,191,36,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 7v6M12 17h.01'/%3E%3C/svg%3E") center/11px no-repeat; }
+  .diagram { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  .diagram text { font-family: var(--display); }
+  .caption { margin-top: 14px; font-size: .86rem; color: var(--faint); text-align: center; }
+  @keyframes flow { to { stroke-dashoffset: -24; } }
+  .flow { stroke-dasharray: 6 6; animation: flow 1.2s linear infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+  .pulse { animation: pulse 2.4s ease-in-out infinite; }
+
+  /* AI subtitle demo */
+  .subdemo { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line-2); background: #000 url(img/ai-ornek.jpg) center/cover; }
+  .subdemo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.7)); }
+  .subdemo .tag { position: absolute; top: 16px; right: 16px; z-index: 2; background: #fff; color: #000; font: 800 .78rem var(--display); padding: 4px 9px; border-radius: 6px; }
+  .subdemo .line { position: absolute; left: 0; right: 0; bottom: 9%; z-index: 2; text-align: center; font: 700 clamp(1rem, 2.2vw, 1.5rem) var(--body); text-shadow: 0 0 3px #000, 0 0 3px #000, 0 2px 8px #000; padding: 0 20px; }
+  .subdemo .line span { display: block; transition: opacity .5s, transform .5s; }
+  .pipeline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; font: 600 .86rem var(--display); color: var(--muted); }
+  .pipeline span { padding: 6px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+  .pipeline span.hot { color: var(--ai); border-color: rgba(251,191,36,.3); background: rgba(251,191,36,.07); }
+  .pipeline i { color: var(--faint); font-style: normal; }
+
+  /* gallery */
+  .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-auto-rows: auto; gap: 16px; }
+  .gallery figure { margin: 0; }
+  .gallery figcaption { margin-top: 10px; color: var(--faint); font-size: .86rem; }
+  .gallery .tall { grid-row: span 2; }
+  .gallery .tall img { height: 100%; object-fit: cover; }
+  .gallery .row3 { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  /* download */
+  .download { text-align: center; padding: 110px 0; position: relative; overflow: hidden; }
+  .download::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 45% 60% at 50% 100%, rgba(255,255,255,.07), transparent 70%); }
+  .download .wrap { position: relative; }
+  .download h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); font-weight: 800; margin: 14px 0 14px; }
+  .dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 44px auto 0; max-width: 920px; text-align: left; }
+  .dl a { text-decoration: none; display: flex; flex-direction: column; padding: 24px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); transition: border-color .2s, transform .2s; }
+  .dl a:hover { border-color: rgba(255,255,255,.28); transform: translateY(-3px); }
+  .dl svg { width: 28px; height: 28px; margin-bottom: 14px; }
+  .dl b { display: block; font: 700 1.08rem var(--display); }
+  .dl small { display: block; margin: 4px 0 18px; color: var(--muted); font-size: .88rem; }
+  /* the button sits at the bottom of every card, on its own line */
+  .dl .go { display: inline-flex; align-self: flex-start; gap: 6px; align-items: center; margin-top: auto; padding: 8px 16px; border-radius: 999px; background: var(--ink); color: #0b0b0f; font: 700 .86rem var(--display); }
+  .dl a:hover .go { background: #fff; }
+  /* TR / EN */
+  .lang { display: inline-flex; padding: 3px; border: 1px solid var(--line-2); border-radius: 999px; }
+  .lang button { border: 0; background: none; color: var(--muted); font: 700 .78rem var(--display); padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--surface-3); color: var(--ink); }
+
+  /* faq */
+  .faq { max-width: 820px; }
+  details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font: 700 1.05rem var(--display); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--faint); font-size: 1.4rem; line-height: 1; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin-top: 10px; }
+
+  footer { border-top: 1px solid var(--line); padding: 34px 0 48px; color: var(--faint); font-size: .86rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .flow, .pulse { animation: none; }
+    .tv .shot { transform: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* grid children may shrink below their content (else long lines pushed the page sideways on a phone) */
+  .hero .wrap > *, .explain > *, .grid > *, .steps > *, .gallery > *, .dl > * { min-width: 0; }
+  .badge { flex-wrap: wrap; }
+  @media (max-width: 960px) {
+    nav.links { display: none; }
+    .top .lang { margin-left: auto; }
+    .hero { padding-top: 56px; }
+    .hero .wrap, .explain { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .explain.flip > :first-child { order: 0; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .dl { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr; }
+    .gallery .tall { grid-row: auto; }
+    .gallery .row3 { grid-template-columns: 1fr 1fr; }
+    section { padding: 72px 0; }
+  }
+  @media (max-width: 600px) {
+    .grid, .steps { grid-template-columns: minmax(0, 1fr); }
+    .hero h1 { font-size: clamp(2.1rem, 11vw, 2.6rem); }
+    .cta .btn { flex: 1 1 auto; justify-content: center; }
+    .gallery .row3 { grid-template-columns: 1fr; }
+    .phone-float { width: 32%; right: -2%; border-width: 4px; border-radius: 16px; }
+    .tv .shot { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="seal">咲</span> Anisaki</a>
+    <nav class="links">
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#torrent">Torrent</a>
+      <a href="#debrid">Debrid</a>
+      <a href="#altyazi">AI altyazı</a>
+      <a href="#sss">SSS</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr">TR</button><button type="button" data-lang="en">EN</button></div>
+    <a class="btn primary sm" href="#indir">İndir</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="badge"><span class="dot"></span> <b>0.1.1 alfa</b> · Windows, Android ve Android TV</span>
+        <h1>Animeyi seç, gerisini Anisaki halletsin. <em>Türkçe altyazıyla.</em></h1>
+        <p class="lead">Kaynağı kendisi bulur, en iyisini seçip oynatır. Türkçe altyazısı olmayan bölümleri, cihazının içinde çalışan yapay zekâyla Türkçeye çevirir: internetsiz, kotasız.</p>
+        <div class="cta">
+          <a class="btn primary" href="#indir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Ücretsiz indir</a>
+          <a class="btn ghost" href="#nasil">Nasıl çalışır?</a>
+        </div>
+        <div class="platforms">
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10 4.5v7H3zm0 13 7 1v-7H3zm8-14.1L21 3v8.5H11zm0 15.2L21 21v-8.5H11z"/></svg> Windows</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg> Android telefon</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg> Android TV</span>
+        </div>
+      </div>
+      <div class="tv reveal">
+        <div class="shot"><img src="img/tv-ana-sayfa.jpg" alt="Anisaki'nin TV ana sayfası" width="1280" height="720" /></div>
+        <div class="stand"></div>
+        <div class="phone-float"><img src="img/telefon-ana-sayfa.jpg" alt="Anisaki telefonda" width="540" height="1200" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ozellikler">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Anisaki ne işe yarar?</span>
+        <h2>Bir anime izlemek için açtığın beş sekmenin yerine tek uygulama.</h2>
+        <p>Ne izleyeceğini bul, bölümü seç, izle. Listen, kaldığın yer ve altyazı Anisaki'de; PC'de, telefonda ve televizyonda aynı şekilde.</p>
+      </div>
+      <div class="grid">
+        <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div><h3>Her anime, tek yerde</h3><p>AniList kataloğu: trendler, sezonun animeleri, yayın takvimi, arama. Bölüm adları, görselleri ve logolarıyla.</p></div>
+        <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg></div><h3>Kaynağı kendisi bulur</h3><p>Stremio uyumlu eklentilerden kaynakları toplar; kaliteye, seed sayısına ve altyazıya bakıp en iyisini seçer. İstersen listeden sen seçersin.</p></div>
+        <div class="card ai reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg></div><h3>AI Türkçe altyazı</h3><p>Türkçe altyazı yoksa İngilizcesi cihazında, anime altyazılarıyla eğitilmiş bir modelle çevrilir. Satır ekrana gelmeden hazırdır.</p></div>
+        <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l14 8-14 8z"/></svg></div><h3>Akıllı oynatıcı</h3><p>Opening ve ending atlama, sonraki bölümü bitmeden hazırlama, oynatıcıdan çıkmadan bölüm ve kaynak değiştirme. PC'de Anime4K ile keskin görüntü.</p></div>
+        <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Televizyon için yapıldı</h3><p>Kumandayla rahat gezinme, sade oynatıcı kontrolleri, sağdan açılan bölüm ve altyazı panelleri. Telefonla aynı tek dosya.</p></div>
+        <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c1.8.8 3 2.6 3.5 5.4"/></svg></div><h3>Profiller ve eşitleme</h3><p>"Kim izliyor?" ekranı, her profile ayrı liste. AniList ve MyAnimeList'e bağlanırsan izlediğin bölümler oraya da işlenir.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nasil" style="background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Bir bölüm nasıl açılır</span>
+        <h2>Sen "İzle"ye basarsın, gerisi birkaç saniye.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Bölümü seç</h3><p>Ana sayfadan, aramadan ya da "İzlemeye devam et"ten.</p></div>
+        <div class="step reveal"><h3>Kaynaklar aranır</h3><p>Kurduğun eklentiler o bölümün torrent ve doğrudan linklerini getirir.</p></div>
+        <div class="step reveal"><h3>En iyisi seçilir</h3><p>Debrid varsa ondan, yoksa yerleşik torrent istemcisinden açılır.</p></div>
+        <div class="step reveal"><h3>Türkçe izlersin</h3><p>Altyazı yoksa AI çevirir; ilerlemen kaydedilir, sonraki bölüm hazırlanır.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="torrent">
+    <div class="wrap explain">
+      <div class="reveal">
+        <span class="eyebrow">Temel bilgi</span>
+        <h2>Torrent nedir?</h2>
+        <p>Torrent, bir dosyayı tek bir sunucudan değil, <b>o dosyaya sahip olan birçok kişiden parça parça</b> indirmenin yoludur. Bu kişilere "seed" (paylaşan) ve "peer" (indiren) denir.</p>
+        <p>Dosya küçük parçalara bölünür; her parça farklı bir kişiden gelebilir. Ne kadar çok seed varsa indirme o kadar hızlıdır. Anisaki'nin içinde bir torrent istemcisi var: bölümü baştan sona indirmeyi beklemeden, <b>izlediğin kısmın parçalarını önce</b> ister.</p>
+        <ul class="pros">
+          <li>Ek bir hesap ya da ücret gerekmez.</li>
+          <li>Neredeyse her bölümün bir torrenti vardır.</li>
+          <li class="con">Hız seed sayısına bağlıdır; az paylaşılan bölümler yavaş açılır.</li>
+          <li class="con">İzlerken sen de başkalarına parça gönderirsin ve IP adresin diğer kişilere görünür.</li>
+        </ul>
+      </div>
+      <div class="diagram reveal">
+        <svg viewBox="0 0 440 300" role="img" aria-label="Birçok kişiden parça parça indirme">
+          <g stroke="rgba(255,255,255,.22)" stroke-width="2" fill="none">
+            <path class="flow" d="M80 60 L220 150"/><path class="flow" d="M360 60 L220 150"/><path class="flow" d="M60 200 L220 150"/><path class="flow" d="M380 210 L220 150"/><path class="flow" d="M220 268 L220 150"/>
+          </g>
+          <g font-size="11" font-weight="700" fill="#9a9aa8" text-anchor="middle">
+            <g class="pulse"><circle cx="80" cy="60" r="22" fill="#1d1d25" stroke="rgba(255,255,255,.18)"/><text x="80" y="64" fill="#f3f3f6">seed</text></g>
+            <g class="pulse" style="animation-delay:.4s"><circle cx="360" cy="60" r="22" fill="#1d1d25" stroke="rgba(255,255,255,.18)"/><text x="360" y="64" fill="#f3f3f6">seed</text></g>
+            <g class="pulse" style="animation-delay:.8s"><circle cx="60" cy="200" r="22" fill="#1d1d25" stroke="rgba(255,255,255,.18)"/><text x="60" y="204" fill="#f3f3f6">peer</text></g>
+            <g class="pulse" style="animation-delay:1.2s"><circle cx="380" cy="210" r="22" fill="#1d1d25" stroke="rgba(255,255,255,.18)"/><text x="380" y="214" fill="#f3f3f6">seed</text></g>
+            <g class="pulse" style="animation-delay:1.6s"><circle cx="220" cy="268" r="20" fill="#1d1d25" stroke="rgba(255,255,255,.18)"/><text x="220" y="272" fill="#f3f3f6">peer</text></g>
+          </g>
+          <rect x="168" y="118" width="104" height="64" rx="16" fill="#f3f3f6"/>
+          <text x="220" y="146" text-anchor="middle" font-size="18" font-weight="900" fill="#0b0b0f" style="font-family: var(--jp)">咲</text>
+          <text x="220" y="167" text-anchor="middle" font-size="11" font-weight="700" fill="#0b0b0f">Sen (Anisaki)</text>
+          <g font-size="10" font-weight="700" fill="#fbbf24">
+            <text x="140" y="96">parça 3</text><text x="272" y="96">parça 1</text><text x="96" y="168">parça 5</text><text x="296" y="190">parça 2</text>
+          </g>
+        </svg>
+        <p class="caption">Bir bölüm, onu paylaşan birçok kişiden parça parça gelir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="debrid" style="background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+    <div class="wrap explain flip">
+      <div class="reveal">
+        <span class="eyebrow">İsteğe bağlı</span>
+        <h2>Debrid nedir?</h2>
+        <p>Debrid (Real-Debrid, TorBox gibi), <b>torrenti senin yerine kendi hızlı sunucularında indiren</b> ücretli bir hizmettir. Sana da o dosyayı sıradan bir video linki gibi verir.</p>
+        <p>Popüler bölümler çoğu zaman o sunucularda zaten hazırdır; Anisaki bunları <b>⚡</b> işaretiyle gösterir ve tıklar tıklamaz açılır. Debrid hesabını Ayarlar'a eklemen yeterli; yoksa Anisaki doğrudan torrentle açar.</p>
+        <ul class="pros">
+          <li>Seed sayısından bağımsız, yüksek ve sabit hız.</li>
+          <li>Bölümler beklemeden açılır, ileri sarmak anında olur.</li>
+          <li>Torrent ağına sen değil sunucu bağlanır; IP adresin diğer kişilere görünmez.</li>
+          <li class="con">Aylık ücretlidir.</li>
+        </ul>
+      </div>
+      <div class="diagram reveal">
+        <svg viewBox="0 0 440 300" role="img" aria-label="Torrent debrid sunucusunda indirilir, sana doğrudan link gelir">
+          <g fill="#1d1d25" stroke="rgba(255,255,255,.18)">
+            <circle cx="50" cy="70" r="14"/><circle cx="34" cy="120" r="14"/><circle cx="56" cy="170" r="14"/><circle cx="36" cy="222" r="14"/>
+          </g>
+          <g stroke="rgba(255,255,255,.2)" stroke-width="2" fill="none">
+            <path class="flow" d="M64 70 L168 130"/><path class="flow" d="M48 120 L168 140"/><path class="flow" d="M70 170 L168 155"/><path class="flow" d="M50 222 L168 165"/>
+          </g>
+          <rect x="168" y="96" width="108" height="104" rx="18" fill="#15151b" stroke="rgba(255,255,255,.22)"/>
+          <g stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-linecap="round"><path d="M188 124h68M188 146h68M188 168h68"/></g>
+          <circle cx="252" cy="124" r="3.5" fill="#4ade80"/><circle cx="252" cy="146" r="3.5" fill="#4ade80"/><circle cx="252" cy="168" r="3.5" fill="#fbbf24"/>
+          <text x="222" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="#f3f3f6">Debrid sunucusu</text>
+          <text x="222" y="238" text-anchor="middle" font-size="10" font-weight="600" fill="#9a9aa8">indirir ve saklar</text>
+          <path d="M282 148 L352 148" stroke="#f3f3f6" stroke-width="5" stroke-linecap="round"/>
+          <path d="M344 138 L356 148 L344 158" stroke="#f3f3f6" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="317" y="132" text-anchor="middle" font-size="10" font-weight="700" fill="#fbbf24">⚡ hızlı link</text>
+          <rect x="362" y="112" width="64" height="72" rx="16" fill="#f3f3f6"/>
+          <text x="394" y="152" text-anchor="middle" font-size="20" font-weight="900" fill="#0b0b0f" style="font-family: var(--jp)">咲</text>
+          <text x="394" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#9a9aa8">Sen</text>
+          <text x="46" y="262" text-anchor="middle" font-size="10" font-weight="600" fill="#6b6b78">torrent ağı</text>
+        </svg>
+        <p class="caption">Torrenti sunucu indirir; sana sıradan, hızlı bir video linki gelir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="altyazi">
+    <div class="wrap explain">
+      <div class="reveal">
+        <span class="eyebrow" style="color: var(--ai)">Anisaki'nin farkı</span>
+        <h2>Türkçe altyazı yoksa, yapay zekâ cihazında çevirir.</h2>
+        <p>Birçok bölümün Türkçe altyazısı geç çıkar ya da hiç çıkmaz. Anisaki bölümün İngilizce altyazısını alır ve <b>anime altyazılarıyla eğitilmiş bir çeviri modeliyle</b> Türkçeye çevirir.</p>
+        <p>Model uygulamanın içinde gelir ve <b>senin cihazında</b> çalışır: altyazın hiçbir sunucuya gönderilmez, kota ya da internet hızı derdi yoktur. Oynatıcı ilerideki satırları önceden okur, satır ekrana gelmeden Türkçesi hazırdır. Boyutu, rengi ve konumu Ayarlar'dan seçilir.</p>
+        <div class="pipeline"><span>İngilizce altyazı</span><i>→</i><span class="hot">AI · cihazında</span><i>→</i><span>Türkçe, zamanında</span></div>
+      </div>
+      <div class="reveal">
+        <div class="subdemo" aria-hidden="true">
+          <span class="tag">AI · canlı</span>
+          <div class="line"><span id="sub">Hayal kurmayı bırak ve işe koyul.</span></div>
+        </div>
+        <p class="caption">Televizyonda AI çevirisiyle izlenen bir bölüm.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 0;">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Ekranlar</span>
+        <h2>Televizyonda, telefonda, bilgisayarda.</h2>
+      </div>
+      <div class="gallery">
+        <figure class="reveal"><div class="shot"><img src="img/tv-anime-sayfasi.jpg" alt="Anime sayfası" loading="lazy" width="1280" height="720" /></div><figcaption>Anime sayfası: bölümler, yayın sayacı, liste</figcaption></figure>
+        <figure class="tall reveal"><div class="shot" style="height:100%"><img src="img/telefon-ana-sayfa.jpg" alt="Telefonda ana sayfa" loading="lazy" width="540" height="1200" /></div></figure>
+        <figure class="reveal"><div class="shot"><img src="img/tv-oynatici.jpg" alt="TV oynatıcısı" loading="lazy" width="1280" height="720" /></div><figcaption>TV oynatıcısı: kumandayla sade kontroller</figcaption></figure>
+        <div class="row3">
+          <figure class="reveal"><div class="shot"><img src="img/tv-bolumler.jpg" alt="Bölümler paneli" loading="lazy" width="1280" height="720" /></div><figcaption>Oynatıcıdan çıkmadan bölüm seçimi</figcaption></figure>
+          <figure class="reveal"><div class="shot"><img src="img/tv-ses-ve-altyazi.jpg" alt="Ses ve altyazı paneli" loading="lazy" width="1280" height="720" /></div><figcaption>Ses, altyazı ve görünüm ayarları</figcaption></figure>
+          <figure class="reveal"><div class="shot"><img src="img/tv-profil-secimi.jpg" alt="Profil seçimi" loading="lazy" width="1280" height="720" /></div><figcaption>"Kim izliyor?" profil ekranı</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="download" id="indir" style="border-top: 1px solid var(--line);">
+    <div class="wrap">
+      <span class="badge"><span class="dot"></span> Sürüm <b>0.1.1 alfa</b></span>
+      <h2>Anisaki'yi indir</h2>
+      <p class="muted">Ücretsiz. Telefon ve televizyon için aynı dosya; uygulama hangisinde olduğunu kendisi anlar.</p>
+      <div class="dl">
+        <a class="dlink" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10 4.5v7H3zm0 13 7 1v-7H3zm8-14.1L21 3v8.5H11zm0 15.2L21 21v-8.5H11z"/></svg><b>Windows</b><small>Windows 10 / 11, 64 bit · .exe kurulum</small><span class="go">İndir →</span></a>
+        <a class="dlink" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><b>Android telefon</b><small>Android 7 ve üstü · .apk</small><span class="go">İndir →</span></a>
+        <a class="dlink" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg><b>Android TV</b><small>Google TV ve Android TV kutuları · .apk</small><span class="go">İndir →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sss" style="padding-top: 40px;">
+    <div class="wrap faq">
+      <div class="head reveal" style="margin-bottom: 20px;">
+        <span class="eyebrow">Sık sorulanlar</span>
+        <h2>Merak edilenler</h2>
+      </div>
+      <details><summary>Anisaki ücretli mi?</summary><p>Hayır, uygulama ücretsizdir. Yalnızca debrid kullanmak istersen o hizmetin kendi aboneliği ücretlidir; debrid olmadan da torrentle izleyebilirsin.</p></details>
+      <details><summary>Anisaki video barındırıyor mu?</summary><p>Hayır. Anisaki hiçbir video barındırmaz ve dağıtmaz; kaynakları senin kurduğun eklentiler bulur. Hangi kaynaktan ne izlediğinin sorumluluğu kullanıcıya aittir; bulunduğun ülkenin yasalarına uygun kullan.</p></details>
+      <details><summary>AI altyazı internet gerektiriyor mu?</summary><p>Hayır. Çeviri modeli uygulamayla birlikte gelir ve cihazında çalışır; altyazın hiçbir yere gönderilmez. Türkçe altyazısı olan bölümlerde çeviriye gerek kalmaz, hazır altyazı kullanılır.</p></details>
+      <details><summary>Televizyona nasıl kurarım?</summary><p>APK dosyasını bir USB bellekle ya da "Send Files to TV" gibi bir uygulamayla televizyona aktar ve bir dosya yöneticisiyle aç. Televizyon ilk seferde "bilinmeyen kaynaklardan" kuruluma izin isteyebilir.</p></details>
+      <details><summary>Listem AniList ya da MyAnimeList ile eşitlenir mi?</summary><p>Evet. Ayarlar'dan hesabını bağlarsan izlediğin bölümler oraya da işlenir; bağlamazsan listen yalnızca o cihazda tutulur.</p></details>
+      <details><summary>"Alfa" ne demek?</summary><p>Anisaki erken bir sürümde: temel özellikler çalışıyor, ama hatalar ve eksikler olabilir. Yeni sürümler bu sayfadan duyurulur.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#"><span class="seal" style="width:26px;height:26px;font-size:.9rem;border-radius:7px">咲</span> Anisaki</a>
+    <span>Anisaki video barındırmaz. Anime bilgileri AniList'ten gelir.</span>
+  </div>
+</footer>
+
+<script>
+  // "İndir" goes to the release page on GitHub (one address to change when it moves)
+  const RELEASES = 'https://github.com/blaidq-a/anisaki/releases' // all releases: /latest skips pre-releases like this alpha
+  document.querySelectorAll('.dlink').forEach(a => { a.href = RELEASES; a.target = '_blank'; a.rel = 'noopener' })
+
+  // English: the page is written in Turkish; each Turkish text (as shown) maps to its English version.
+  // A browser not set to Turkish opens in English; the TR / EN choice is remembered (when storage works).
+  const EN = {
+    'Özellikler': 'Features', 'AI altyazı': 'AI subtitles', 'SSS': 'FAQ', 'İndir': 'Download',
+    '0.1.1 alfa · Windows, Android ve Android TV': '<span class="dot"></span> <b>0.1.1 alpha</b> · Windows, Android and Android TV',
+    'Animeyi seç, gerisini Anisaki halletsin. Türkçe altyazıyla.': 'Pick an anime. Anisaki does the rest. <em>Turkish subtitles included.</em>',
+    'Kaynağı kendisi bulur, en iyisini seçip oynatır. Türkçe altyazısı olmayan bölümleri, cihazının içinde çalışan yapay zekâyla Türkçeye çevirir: internetsiz, kotasız.': 'It finds the sources itself, picks the best one and plays it. Episodes without Turkish subtitles are translated into Turkish by an AI running on your own device: no internet, no limits.',
+    'Ücretsiz indir': 'Download for free', 'Nasıl çalışır?': 'How it works', 'Android telefon': 'Android phone',
+    'Anisaki ne işe yarar?': 'What Anisaki does',
+    'Bir anime izlemek için açtığın beş sekmenin yerine tek uygulama.': 'One app instead of the five tabs you open to watch an anime.',
+    "Ne izleyeceğini bul, bölümü seç, izle. Listen, kaldığın yer ve altyazı Anisaki'de; PC'de, telefonda ve televizyonda aynı şekilde.": 'Find something to watch, pick the episode, watch. Your list, where you left off and the subtitles live in Anisaki, the same on PC, phone and TV.',
+    'Her anime, tek yerde': 'Every anime in one place',
+    'AniList kataloğu: trendler, sezonun animeleri, yayın takvimi, arama. Bölüm adları, görselleri ve logolarıyla.': 'The AniList catalogue: trending, this season, the airing schedule, search. With episode titles, pictures and logos.',
+    'Kaynağı kendisi bulur': 'Finds the source itself',
+    'Stremio uyumlu eklentilerden kaynakları toplar; kaliteye, seed sayısına ve altyazıya bakıp en iyisini seçer. İstersen listeden sen seçersin.': 'Gathers sources from Stremio-compatible add-ons and picks the best by quality, seeders and subtitles. Or choose from the list yourself.',
+    'AI Türkçe altyazı': 'AI Turkish subtitles',
+    'Türkçe altyazı yoksa İngilizcesi cihazında, anime altyazılarıyla eğitilmiş bir modelle çevrilir. Satır ekrana gelmeden hazırdır.': 'No Turkish subtitle? The English one is translated on your device by a model trained on anime subtitles. Each line is ready before it shows.',
+    'Akıllı oynatıcı': 'Smart player',
+    "Opening ve ending atlama, sonraki bölümü bitmeden hazırlama, oynatıcıdan çıkmadan bölüm ve kaynak değiştirme. PC'de Anime4K ile keskin görüntü.": 'Skips openings and endings, prepares the next episode before this one ends, switches episodes and sources without leaving the player. A sharper picture with Anime4K on PC.',
+    'Televizyon için yapıldı': 'Made for the TV',
+    'Kumandayla rahat gezinme, sade oynatıcı kontrolleri, sağdan açılan bölüm ve altyazı panelleri. Telefonla aynı tek dosya.': 'Easy navigation with the remote, clean player controls, episode and subtitle panels sliding in from the side. One file for phone and TV.',
+    'Profiller ve eşitleme': 'Profiles and sync',
+    '"Kim izliyor?" ekranı, her profile ayrı liste. AniList ve MyAnimeList\'e bağlanırsan izlediğin bölümler oraya da işlenir.': 'A "Who\'s watching?" screen and a list for each profile. Link AniList or MyAnimeList and the episodes you watch are recorded there too.',
+    'Bir bölüm nasıl açılır': 'How an episode opens',
+    'Sen "İzle"ye basarsın, gerisi birkaç saniye.': 'You press "Play"; the rest takes seconds.',
+    'Bölümü seç': 'Pick the episode', 'Ana sayfadan, aramadan ya da "İzlemeye devam et"ten.': 'From the home page, search or "Continue watching".',
+    'Kaynaklar aranır': 'Sources are found', 'Kurduğun eklentiler o bölümün torrent ve doğrudan linklerini getirir.': "Your add-ons bring that episode's torrents and direct links.",
+    'En iyisi seçilir': 'The best one is picked', 'Debrid varsa ondan, yoksa yerleşik torrent istemcisinden açılır.': 'Through debrid if you have it, otherwise through the built-in torrent client.',
+    'Türkçe izlersin': 'You watch in Turkish', 'Altyazı yoksa AI çevirir; ilerlemen kaydedilir, sonraki bölüm hazırlanır.': 'No subtitle? The AI translates it; your progress is saved and the next episode is prepared.',
+    'Temel bilgi': 'The basics', 'Torrent nedir?': 'What is a torrent?',
+    'Torrent, bir dosyayı tek bir sunucudan değil, o dosyaya sahip olan birçok kişiden parça parça indirmenin yoludur. Bu kişilere "seed" (paylaşan) ve "peer" (indiren) denir.': 'A torrent is a way to download a file <b>piece by piece from the many people who have it</b>, instead of from one server. They are called "seeds" (sharing) and "peers" (downloading).',
+    "Dosya küçük parçalara bölünür; her parça farklı bir kişiden gelebilir. Ne kadar çok seed varsa indirme o kadar hızlıdır. Anisaki'nin içinde bir torrent istemcisi var: bölümü baştan sona indirmeyi beklemeden, izlediğin kısmın parçalarını önce ister.": 'The file is split into small pieces, and each can come from a different person; the more seeds, the faster it goes. Anisaki has a torrent client built in: instead of waiting for the whole episode, it asks for <b>the pieces you are watching first</b>.',
+    'Ek bir hesap ya da ücret gerekmez.': 'No extra account or fee.', 'Neredeyse her bölümün bir torrenti vardır.': 'Almost every episode has a torrent.',
+    'Hız seed sayısına bağlıdır; az paylaşılan bölümler yavaş açılır.': 'Speed depends on the seeders; rarely shared episodes open slowly.',
+    'İzlerken sen de başkalarına parça gönderirsin ve IP adresin diğer kişilere görünür.': 'While watching you also send pieces to others, and your IP address is visible to them.',
+    'parça 1': 'piece 1', 'parça 2': 'piece 2', 'parça 3': 'piece 3', 'parça 5': 'piece 5', 'Sen (Anisaki)': 'You (Anisaki)', 'Sen': 'You',
+    'Bir bölüm, onu paylaşan birçok kişiden parça parça gelir.': 'An episode arrives piece by piece from the many people sharing it.',
+    'İsteğe bağlı': 'Optional', 'Debrid nedir?': 'What is debrid?',
+    'Debrid (Real-Debrid, TorBox gibi), torrenti senin yerine kendi hızlı sunucularında indiren ücretli bir hizmettir. Sana da o dosyayı sıradan bir video linki gibi verir.': 'A debrid service (like Real-Debrid or TorBox) is a paid service that <b>downloads the torrent for you on its own fast servers</b> and hands you the file as a plain video link.',
+    "Popüler bölümler çoğu zaman o sunucularda zaten hazırdır; Anisaki bunları ⚡ işaretiyle gösterir ve tıklar tıklamaz açılır. Debrid hesabını Ayarlar'a eklemen yeterli; yoksa Anisaki doğrudan torrentle açar.": 'Popular episodes are often already on those servers; Anisaki marks them with <b>⚡</b> and they open the moment you click. Just add your debrid account in Settings; without one, Anisaki uses the torrent directly.',
+    'Seed sayısından bağımsız, yüksek ve sabit hız.': 'Fast, steady speed, whatever the seeders.', 'Bölümler beklemeden açılır, ileri sarmak anında olur.': 'Episodes open without waiting and seeking is instant.',
+    'Torrent ağına sen değil sunucu bağlanır; IP adresin diğer kişilere görünmez.': "The server joins the torrent network, not you; your IP address isn't visible to others.",
+    'Aylık ücretlidir.': 'It costs a monthly fee.',
+    '⚡ hızlı link': '⚡ fast link', 'Debrid sunucusu': 'Debrid server', 'indirir ve saklar': 'downloads and keeps', 'torrent ağı': 'torrent network',
+    'Torrenti sunucu indirir; sana sıradan, hızlı bir video linki gelir.': 'The server downloads the torrent; you get a plain, fast video link.',
+    "Anisaki'nin farkı": 'What sets Anisaki apart', 'Türkçe altyazı yoksa, yapay zekâ cihazında çevirir.': 'No Turkish subtitle? The AI translates it on your device.',
+    'Birçok bölümün Türkçe altyazısı geç çıkar ya da hiç çıkmaz. Anisaki bölümün İngilizce altyazısını alır ve anime altyazılarıyla eğitilmiş bir çeviri modeliyle Türkçeye çevirir.': "Turkish subtitles often come late, or never. Anisaki takes the episode's English subtitle and translates it into Turkish with <b>a translation model trained on anime subtitles</b>.",
+    "Model uygulamanın içinde gelir ve senin cihazında çalışır: altyazın hiçbir sunucuya gönderilmez, kota ya da internet hızı derdi yoktur. Oynatıcı ilerideki satırları önceden okur, satır ekrana gelmeden Türkçesi hazırdır. Boyutu, rengi ve konumu Ayarlar'dan seçilir.": 'The model comes with the app and runs <b>on your device</b>: your subtitles are never sent to a server, and there are no quotas or bandwidth worries. The player reads the coming lines early, so each Turkish line is ready before it shows. Size, colour and position are yours to choose in Settings.',
+    'AI · canlı': 'AI · live', 'İngilizce altyazı': 'English subtitle',
+ 'AI · cihazında': 'AI · on your device', 'Türkçe, zamanında': 'Turkish, on time',
+    'Televizyonda AI çevirisiyle izlenen bir bölüm.': 'An episode on a TV with the AI translation.',
+    'Ekranlar': 'Screens', 'Televizyonda, telefonda, bilgisayarda.': 'On your TV, phone and PC.',
+    'Anime sayfası: bölümler, yayın sayacı, liste': 'Anime page: episodes, airing countdown, list', 'TV oynatıcısı: kumandayla sade kontroller': 'TV player: clean controls for the remote',
+    'Oynatıcıdan çıkmadan bölüm seçimi': 'Pick episodes without leaving the player', 'Ses, altyazı ve görünüm ayarları': 'Audio, subtitle and look settings',
+    '"Kim izliyor?" profil ekranı': 'The "Who\'s watching?" profile screen',
+    'Sürüm 0.1.1 alfa': '<span class="dot"></span> Version <b>0.1.1 alpha</b>', "Anisaki'yi indir": 'Download Anisaki',
+    'Ücretsiz. Telefon ve televizyon için aynı dosya; uygulama hangisinde olduğunu kendisi anlar.': 'Free. One file for phone and TV; the app knows which one it is on.',
+    'Windows 10 / 11, 64 bit · .exe kurulum': 'Windows 10 / 11, 64-bit · .exe installer', 'Android 7 ve üstü · .apk': 'Android 7 or later · .apk',
+    'Google TV ve Android TV kutuları · .apk': 'Google TV and Android TV boxes · .apk', 'İndir →': 'Download →',
+    'Sık sorulanlar': 'FAQ', 'Merak edilenler': 'Questions and answers',
+    'Anisaki ücretli mi?': 'Does Anisaki cost anything?',
+    'Hayır, uygulama ücretsizdir. Yalnızca debrid kullanmak istersen o hizmetin kendi aboneliği ücretlidir; debrid olmadan da torrentle izleyebilirsin.': 'No, the app is free. Only a debrid service, if you want one, has its own subscription; without it you can still watch through torrents.',
+    'Anisaki video barındırıyor mu?': 'Does Anisaki host videos?',
+    'Hayır. Anisaki hiçbir video barındırmaz ve dağıtmaz; kaynakları senin kurduğun eklentiler bulur. Hangi kaynaktan ne izlediğinin sorumluluğu kullanıcıya aittir; bulunduğun ülkenin yasalarına uygun kullan.': 'No. Anisaki hosts and distributes no videos; the add-ons you install find the sources. What you watch, and from where, is your responsibility: follow the laws of your country.',
+    'AI altyazı internet gerektiriyor mu?': 'Do the AI subtitles need the internet?',
+    'Hayır. Çeviri modeli uygulamayla birlikte gelir ve cihazında çalışır; altyazın hiçbir yere gönderilmez. Türkçe altyazısı olan bölümlerde çeviriye gerek kalmaz, hazır altyazı kullanılır.': 'No. The translation model ships with the app and runs on your device; your subtitles go nowhere. Episodes that already have Turkish subtitles simply use those.',
+    'Televizyona nasıl kurarım?': 'How do I install it on a TV?',
+    'APK dosyasını bir USB bellekle ya da "Send Files to TV" gibi bir uygulamayla televizyona aktar ve bir dosya yöneticisiyle aç. Televizyon ilk seferde "bilinmeyen kaynaklardan" kuruluma izin isteyebilir.': 'Copy the APK to the TV with a USB stick or an app like "Send Files to TV", then open it with a file manager. The first time, the TV may ask you to allow installs from "unknown sources".',
+    'Listem AniList ya da MyAnimeList ile eşitlenir mi?': 'Does my list sync with AniList or MyAnimeList?',
+    "Evet. Ayarlar'dan hesabını bağlarsan izlediğin bölümler oraya da işlenir; bağlamazsan listen yalnızca o cihazda tutulur.": 'Yes. Link your account in Settings and the episodes you watch are recorded there too; otherwise your list stays on that device.',
+    '"Alfa" ne demek?': 'What does "alpha" mean?',
+    'Anisaki erken bir sürümde: temel özellikler çalışıyor, ama hatalar ve eksikler olabilir. Yeni sürümler bu sayfadan duyurulur.': 'Anisaki is an early version: the core works, but expect bugs and gaps. New versions are announced on this page.',
+    "Anisaki video barındırmaz. Anime bilgileri AniList'ten gelir.": 'Anisaki hosts no videos. Anime information comes from AniList.'
+  }
+  const META = {
+    tr: { title: 'Anisaki — Anime, Türkçe altyazıyla', desc: document.querySelector('meta[name=description]').content },
+    en: { title: 'Anisaki — Anime, with Turkish subtitles', desc: 'Anisaki: an anime app for Windows, Android phones and Android TV. It finds the source itself and translates English subtitles into Turkish with AI, on your own device.' }
+  }
+  const norm = t => t.replace(/\s+/g, ' ').trim()
+  // the elements that carry a translatable text (the outermost one, if a text is inside another)
+  const spots = []
+  for (const el of document.body.querySelectorAll('*')) {
+    if (el.closest('script, style') || spots.some(s => s.el.contains(el))) continue
+    const en = EN[norm(el.textContent)]
+    if (en != null) spots.push({ el, tr: el.innerHTML, en })
+  }
+  function setLang(lang) {
+    document.documentElement.lang = lang
+    document.title = META[lang].title
+    document.querySelector('meta[name=description]').content = META[lang].desc
+    for (const s of spots) {
+      if (lang === 'tr') { s.el.innerHTML = s.tr; continue }
+      // with an icon inside (buttons, platform names), only the words change
+      if (s.el.querySelector('svg') && !(s.el instanceof SVGElement)) {
+        const texts = [...s.el.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim())
+        texts.forEach((n, k) => (n.textContent = k === texts.length - 1 ? ' ' + s.en.replace(/<[^>]+>/g, '') : ''))
+      } else if (s.el instanceof SVGElement) s.el.textContent = s.en
+      else s.el.innerHTML = s.en
+    }
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)))
+    try { localStorage.setItem('anisaki-lang', lang) } catch {}
+  }
+  let saved = null
+  try { saved = localStorage.getItem('anisaki-lang') } catch {}
+  setLang(saved === 'tr' || saved === 'en' ? saved : /^tr\b/i.test(navigator.language || '') ? 'tr' : 'en')
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)))
+
+  // sections fade in as they come into view
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { rootMargin: '0px 0px -8% 0px' }) : null
+  document.querySelectorAll('.reveal').forEach(el => (io ? io.observe(el) : el.classList.add('in')))
+
+  // the subtitle demo: a few translated lines, one after another
+  const lines = ['Hayal kurmayı bırak ve işe koyul.', 'Rein, Bay Barrius seni görmek istiyor.', 'Lonca Ustası mı?', 'Neredeyse unutuyordum.']
+  const sub = document.getElementById('sub')
+  let i = 0
+  if (sub && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      sub.style.opacity = 0
+      setTimeout(() => { i = (i + 1) % lines.length; sub.textContent = lines[i]; sub.style.opacity = 1 }, 450)
+    }, 3200)
+  }
+</script>
+</body>
+</html>

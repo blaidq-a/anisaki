@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "include": ["src", "../src/renderer/src/env.d.ts"],
+  "exclude": []
+}

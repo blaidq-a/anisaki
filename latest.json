@@ -1,0 +1,8 @@
+{
+  "version": "0.1.2",
+  "notes": "Beta sürümü.",
+  "windows": "https://github.com/blaidq-a/anisaki/releases/download/v0.1.2/Anisaki_0.1.2_x64-setup.exe",
+  "windowsSha256": "8dc5cb9ef264e68032bd733afd7a44a62490364c7299f24840c97c3cf4f686b2",
+  "android": "https://github.com/blaidq-a/anisaki/releases/download/v0.1.2/Anisaki-0.1.2.apk",
+  "androidSha256": "de452e066d790e60aa94506ab81a82a07e5fb82c75fd34f2b57d012774ba8795"
+}

@@ -1,0 +1,431 @@
+/* Phone layout on top of the desktop styles: one column, compact top bar, safe areas, touch sizes. */
+html.mobile body { -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+html.mobile .winctl, html.mobile .drag-space, html.mobile .navarrows .iconbtn + .iconbtn { display: none; }
+html.mobile .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: calc(env(safe-area-inset-top) + 8px) 12px 8px; -webkit-app-region: none; }
+html.mobile .offline-banner + .topbar { order: -1; position: relative; }
+html.mobile .topbar .pmenu-btn { place-items: center; }
+html.mobile :is(.iconbtn, .pmenu-btn, .shist-x) { min-width: 44px; min-height: 44px; }
+html.mobile .shist { position: fixed; left: 10px; right: 10px; top: calc(max(env(safe-area-inset-top), 34px) + var(--top) + 40px); grid-template-columns: minmax(0, 1fr); }
+html.mobile .shist-head { white-space: nowrap; }
+html.mobile .shist-item { min-height: 44px; }
+html.mobile .shist-x { opacity: 1; }
+html.mobile .logo span:last-child { display: none; }
+html.mobile .topnav { order: 3; width: 100%; justify-content: space-between; }
+html.mobile .topnav button { flex: 1; justify-content: center; padding: 8px 6px; font-size: .8rem; }
+html.mobile .searchbox { flex: 1; width: auto; min-width: 0; }
+html.mobile .content { padding-bottom: max(var(--nav-inset, 0px), env(safe-area-inset-bottom)); }
+
+/* home */
+html.mobile .hero2 { margin: 10px 12px 0; height: 420px; min-height: 0; border-radius: 18px; }
+html.mobile .hero2-native { display: none; }
+html.mobile .hero2-body { left: 16px; right: 16px; bottom: 44px; max-width: none; gap: 10px; }
+html.mobile .hero2 h1 { font-size: 1.8rem; }
+html.mobile .hero2 p { -webkit-line-clamp: 2; font-size: .9rem; }
+html.mobile .hero2-nav { display: none; }
+html.mobile .hero2-dots { left: 16px; bottom: 20px; }
+html.mobile .home-body { grid-template-columns: minmax(0, 1fr); padding: 20px 12px 40px; gap: 28px; }
+html.mobile .trend { position: static; }
+html.mobile .cw { grid-auto-columns: 78%; }
+html.mobile .strip { grid-auto-columns: 128px; gap: 12px; }
+html.mobile .grid, html.mobile .grid2 { grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 18px 10px; }
+html.mobile .card h3 { font-size: .82rem; }
+html.mobile .addlist { opacity: 1; transform: none; width: 44px; height: 44px; }
+html.mobile .poster .tag.s-done { right: 58px; }
+html.mobile .dragarrow { display: none; }
+html.mobile .block-head h2 { font-size: 1.15rem; }
+
+/* anime page */
+html.mobile .dhero { height: 220px; }
+html.mobile .detail-body { margin-top: -120px; padding: 0 14px 40px; gap: 28px; }
+/* cover + title / stats side by side, everything else full width below */
+html.mobile .detail-top { grid-template-columns: 112px minmax(0, 1fr); gap: 10px 14px; align-items: end; }
+html.mobile .detail-info { display: contents; }
+html.mobile .detail-cover { grid-column: 1; grid-row: 1 / span 3; align-self: start; }
+html.mobile .detail-info > h1, html.mobile .detail-info > .jp, html.mobile .detail-info > .dstats { grid-column: 2; }
+html.mobile .detail-info > h1 { font-size: 1.3rem; align-self: end; margin-top: 60px; }
+html.mobile .detail-info > .jp { margin: 0; font-size: .8rem; }
+html.mobile .detail-info > .dtags, html.mobile .detail-info > .synwrap, html.mobile .detail-info > .dactions { grid-column: 1 / -1; }
+html.mobile .dactions .btn { flex: 1; justify-content: center; }
+html.mobile .dstats { gap: 6px; }
+html.mobile .episodes { grid-template-columns: minmax(0, 1fr); }
+html.mobile .ep { grid-template-columns: 110px minmax(0, 1fr); }
+
+/* discover, settings, dialogs, source list */
+.m-filter-bar { display: none; }
+html.mobile .discover { grid-template-columns: minmax(0, 1fr); padding: 12px 12px 40px; gap: 12px; }
+html.mobile .m-filter-bar { display: flex; gap: 8px; grid-column: 1 / -1; }
+html.mobile .m-filter-bar button { flex: 1; justify-content: center; }
+html.mobile .filters { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.mobile .filters:not(.open) > :not(.m-filter-bar):not(.fchip) { display: none; }
+html.mobile .filters > .searchbox, html.mobile .filters > .btn.random { display: none; }
+html.mobile .filters .fchip, html.mobile .filters .btn:not(.m-filter-toggle):not(.m-random-inline) { grid-column: 1 / -1; }
+html.mobile .settings { grid-template-columns: minmax(0, 1fr); padding: 16px 12px 40px; gap: 14px; }
+html.mobile .settings-nav { position: static; display: flex; overflow-x: auto; gap: 6px; scrollbar-width: none; }
+html.mobile .settings-nav h1 { display: none; }
+html.mobile .settings-nav button { flex: none; padding: 8px 12px; }
+html.mobile .settings-nav button[aria-current='true'] { box-shadow: inset 0 -2px 0 var(--accent); }
+html.mobile .settings-nav button small { display: none; }
+html.mobile .panel { padding: 16px; }
+html.mobile .langpair { grid-template-columns: minmax(0, 1fr); }
+html.mobile .modal-back { padding: 10px; padding-bottom: calc(max(var(--nav-inset, 0px), env(safe-area-inset-bottom)) + 12px); align-items: end; }
+html.mobile .statuspick { grid-template-columns: repeat(3, 1fr); }
+html.mobile .field2.two { grid-template-columns: minmax(0, 1fr); }
+html.mobile .scorepick { grid-template-columns: repeat(5, 1fr); }
+html.mobile .sheet { top: 0; width: 100%; padding-top: calc(env(safe-area-inset-top) + 14px); padding-bottom: calc(max(var(--nav-inset, 0px), env(safe-area-inset-bottom)) + 12px); }
+html.mobile .autopill { left: 12px; right: 12px; bottom: calc(max(var(--nav-inset, 0px), env(safe-area-inset-bottom)) + 12px); max-width: none; }
+html.mobile .ctxmenu { min-width: min(200px, var(--ctx-width, 100vw)); scroll-margin-bottom: max(var(--nav-inset, 0px), env(safe-area-inset-bottom), 16px); }
+
+/* opening screen while the source is found */
+.m-opening { position: fixed; inset: 0; z-index: 400; background: #000 center / cover no-repeat; display: grid; place-items: center; color: #fff; }
+.m-opening-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(0,0,0,.4), rgba(0,0,0,.88) 75%); }
+.m-opening-x { position: absolute; top: calc(env(safe-area-inset-top) + 14px); right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.4); color: #fff; font-size: 1rem; z-index: 1; }
+.m-opening-mid { position: relative; display: grid; justify-items: center; gap: 8px; text-align: center; padding: 24px; }
+.m-opening-mid h1 { margin: 0; font: 800 1.9rem/1.05 var(--display); text-transform: uppercase; letter-spacing: -.02em; }
+.m-opening-mid p { margin: 0; color: rgba(255,255,255,.75); font-weight: 600; }
+.m-opening-st { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-weight: 600; }
+html.mobile .addon { grid-template-columns: 44px minmax(0, 1fr); }
+html.mobile .addon-actions { grid-column: 1 / -1; justify-content: flex-start; }
+html.mobile .addon-url { word-break: break-all; }
+html.mobile .dhero { height: 260px; }
+html.mobile .dhero-fade { backdrop-filter: none; background: linear-gradient(180deg, rgba(10,10,13,.2) 0%, rgba(10,10,13,.8) 60%, var(--bg) 99%); }
+html.mobile .settings-nav::-webkit-scrollbar { display: none; }
+html.mobile .profile { grid-template-columns: 44px minmax(0, 1fr); }
+html.mobile .pactions { grid-column: 1 / -1; justify-content: flex-start; }
+html.mobile .addrow .btn { flex: 1; justify-content: center; }
+
+/* TV (Android TV, remote control): the desktop layout, not the phone one (main.tsx drops "mobile"), drawn
+   at two thirds so a 1080p TV (a 960-wide page at its pixel density) gets the room of a 1440-wide window.
+   No window buttons or keyboard hints, a fixed-height banner, a clear frame on whatever has the focus. */
+html.tv { zoom: .67; }
+html.tv .winctl, html.tv .kbd { display: none !important; }
+html.tv .topbar { padding-right: 28px; }
+html.tv .settings a[target="_blank"] { display: none; }
+html.tv .hero3 { height: 640px; }
+html.tv .hero3-body { bottom: 120px; }
+html.tv .hero3 h1 { font-size: 3.4rem; }
+/* Focus on a TV, like a streaming app: buttons and chips fill with the text colour (white on dark themes,
+   dark on the light ones, so it shows on every theme); cards and pictures grow a little with a frame. */
+html.tv :focus { outline: 3px solid var(--ink) !important; outline-offset: 3px; }
+/* the focus frame is always round-cornered (square settings rows and options got a sharp box) */
+html.tv :focus:not(.circ, .pill, .pill-play, .pmenu-btn, .iconbtn, .searchbox, .whopick-p, .card, .cw-card) { border-radius: 14px; }
+html.tv :is(.topnav button, .pill, .tchip, .seg button, .chips button, .btn, .iconbtn, .pmenu-item, .pmenu-btn, .circ, .pill-play, .settings-nav button, .cal-days button, .tabs button, .searchbox):focus {
+  outline: none !important; background: var(--ink) !important; color: var(--bg) !important; border-color: var(--ink) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 25%, transparent);
+}
+html.tv :is(.topnav button, .settings-nav button, .cal-days button):focus * { color: inherit !important; }
+/* TV cards: the frame follows the rounded picture (an outline on the card itself was a square around
+   rounded corners); no zoom, which repainted big pictures on every move and made scrolling stutter */
+html.tv :is(.card, .cw-card, .ep2):focus { outline: none !important; }
+html.tv .card:focus .poster, html.tv .cw-card:focus .cw-img, html.tv .ep2:focus .ep2-thumb { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--ink) !important; }
+html.tv :is(.card .poster, .cw-img, .ep2-thumb) { transition: none; }
+html.tv .card:not(:focus) .poster, html.tv .cw-card:not(:focus) .cw-img, html.tv .ep2:not(:focus) .ep2-thumb { box-shadow: none !important; }
+html.tv :is(.card .poster, .cw-card .cw-img) { transform: none !important; }
+/* rows that scroll sideways cut the frame of the card in focus: room above and below it */
+html.tv :is(.strip, .cw, .dragrow, .hscroll) { padding-block: 14px !important; margin-block: -14px !important; scroll-padding-inline: 48px; }
+/* less to click through: no back / forward arrows or settings icon in the header (Back is on the remote;
+   settings are in the profile menu), no logo stop. The bell and the "Tümü →" links stay (see below). */
+html.tv .navarrows, html.tv .iconbtn[aria-label="Ayarlar"] { display: none !important; }
+html.tv .circ.sm[aria-label="Geri"] { display: none; }
+/* the search is a round button next to the menu: OK opens the box and the keyboard */
+html.tv .topbar .searchbox { order: 3; width: 44px; height: 40px; border-radius: 999px; background: rgba(var(--w), .06); transition: width .2s; justify-content: center; }
+html.tv .topbar .searchbox svg { position: static; color: var(--muted); }
+html.tv .topbar .searchbox input { position: absolute; inset: 0; opacity: 0; width: 100%; padding-left: 40px; }
+html.tv .topbar .searchbox:focus-within, html.tv .topbar .searchbox:has(input:not(:placeholder-shown)) { width: 360px; justify-content: flex-start; }
+html.tv .topbar .searchbox:focus-within svg, html.tv .topbar .searchbox:has(input:not(:placeholder-shown)) svg { position: absolute; left: 14px; }
+html.tv .topbar .searchbox:focus-within input, html.tv .topbar .searchbox:has(input:not(:placeholder-shown)) input { opacity: 1; position: static; }
+html.tv .topbar .searchbox:focus svg { color: var(--bg); }
+html.tv .topbar .logo { order: 1; }
+html.tv .topbar .topnav { order: 2; }
+html.tv .topbar .drag-space { order: 4; }
+html.tv .topbar .pmenu { order: 5; }
+
+/* edge-to-edge on Android: keep the top bar under the status bar, no keyboard hints, tabs on one line */
+html.mobile .topbar { padding-top: max(env(safe-area-inset-top), 34px); }
+html.mobile .searchbox .kbd { display: none; }
+html.mobile .topnav button { white-space: nowrap; }
+html.mobile .content { padding-bottom: max(var(--nav-inset, 0px), env(safe-area-inset-bottom), 16px); }
+
+/* episode list: one column, picture and text side by side (the desktop grid was wider than the screen) */
+html.mobile .episodes2 { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+html.mobile .ep2 { grid-template-columns: 46% minmax(0, 1fr); gap: 10px; }
+html.mobile .ep2-thumb .ep2-watched { justify-content: center; gap: 0; width: 22px; height: 22px; padding: 0; border-radius: 50%; font-size: 0; }
+html.mobile:not(.tv) .ep2-with-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px;
+  align-items: start;
+  gap: 6px;
+}
+html.mobile:not(.tv) .ep2-options {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+}
+html.mobile .ep2-text strong { font-size: .88rem; }
+html.mobile .ep2-text p { -webkit-line-clamp: 3; font-size: .78rem; }
+
+/* calendar: days scroll sideways, one show per row */
+html.mobile .cal-days { display: flex; overflow-x: auto; scrollbar-width: none; }
+html.mobile .cal-days::-webkit-scrollbar { display: none; }
+html.mobile .cal-days button { flex: none; min-width: 76px; }
+html.mobile .cal-hour { grid-template-columns: 50px minmax(0, 1fr); gap: 8px; min-width: 0; }
+html.mobile .cal-items { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+html.mobile .cal-item { min-width: 0; max-width: 100%; overflow: hidden; gap: 10px; }
+html.mobile .cal-txt small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.mobile .cal-tag { padding: 2px 6px; font-size: .64rem; }
+html.mobile .cal-head { flex-wrap: wrap; }
+html.mobile .cal-days button { padding: 12px 22px 10px 12px; }
+html.mobile .cal-count { top: 4px; right: 6px; font-size: .62rem; }
+/* no desktop scrollbars on a phone (the vertical one also pushed the page 8px sideways) */
+html.mobile .content { overflow-x: hidden; scrollbar-width: none; }
+html.mobile .content::-webkit-scrollbar { display: none; }
+/* a long press opens the menu, it should not select the text under the finger */
+html.mobile button, html.mobile .card, html.mobile .ep2, html.mobile .cw-card { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* anime page: the main part (title, play, episodes) first; cover and facts as a compact strip after it */
+html.mobile .d2-wrap { display: flex; flex-direction: column; gap: 18px; padding: 20px 14px 40px; }
+html.mobile .d2-main { order: 1; padding-top: 0; }
+html.mobile .d2-side { order: 2; }
+html.mobile .d2-side > .circ.sm { display: none; } /* the top bar already has a back arrow */
+html.mobile .d2-cover { width: 120px; align-self: flex-start; }
+html.mobile .d2-main h1 { font-size: 1.9rem; }
+html.mobile .d2-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.mobile .detail2.has-banner .d2-wrap { padding-top: 76px; }
+html.mobile .hero3-btns { flex-wrap: wrap; gap: 10px; }
+html.mobile .hero3-btns .pill-play { white-space: nowrap; flex: 1 1 100%; justify-content: center; }
+html.mobile .d2-main :is(.pills, .hero3-btns) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+html.mobile .d2-main :is(.pills, .hero3-btns) > * { flex: 0 0 auto; }
+html.mobile .d2-main .pills .pill { padding: 4px 9px; font-size: .75rem; white-space: nowrap; }
+
+/* home hero (the new design): content below the top bar, text sized for a phone, arrows out of the way */
+html.mobile .hero3 { height: 72vh; min-height: 560px; }
+html.mobile .hero3-body {
+  position: absolute; left: 0; right: 0; bottom: 0; max-width: none; padding: 0 16px 56px; gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 110px 4.5rem 28px auto 50px;
+  align-items: start;
+  animation: none;
+}
+html.mobile .hero3-logo { grid-row: 1; align-self: end; max-height: 110px; }
+html.mobile .hero3-body .pills { grid-row: 3; }
+html.mobile .hero3-body .hero3-btns { grid-row: 5; }
+html.mobile .hero3 h1 { grid-row: 2; font-size: 2rem; }
+html.mobile .hero3 p { grid-row: 4; height: 2lh; -webkit-line-clamp: 2; font-size: .9rem; }
+html.mobile .hero3-btns { flex-wrap: wrap; }
+html.mobile .hero3-nav { right: 16px; bottom: 22px; gap: 8px; }
+html.mobile .hero3-nav button { width: 42px; height: 42px; }
+/* the hero's arrows ran into the next section's title: on a phone the slides change by themselves */
+html.mobile .hero3-nav { display: none; }
+/* the card rule above made the hero's "+" smaller than its neighbour */
+html.mobile .circ-wrap .addlist { width: 54px; height: 54px; opacity: 1; transform: none; }
+/* the hero's round buttons ("+" and info) make no room on a phone; "İzle" a bit smaller */
+html.mobile .hero3 .hero3-btns :is(.circ, .circ-wrap) { display: none; }
+html.mobile .hero3-btns .pill-play { height: 44px; padding: 0 22px; font-size: .95rem; }
+
+/* trailers: in the middle of the screen (the bottom-sheet rule for dialogs put them at the very bottom) */
+html.mobile .modal-back:has(.dialog.trailer) { align-items: center; padding: 0; background: rgba(0,0,0,.92); }
+html.mobile .dialog.trailer { width: 100%; border-radius: 0; }
+html.tv ::-webkit-scrollbar { display: none; }
+/* the AniList / MyAnimeList page buttons open a web browser, which a TV does not have */
+html.tv .circ.al { display: none; }
+
+/* Smoothness on phones and TVs. Live blur (backdrop-filter) is redrawn for every frame of a scroll, and every
+   anime card had two blurred badges on it (score, +) besides the bar, menus and dialogs: the page stuttered.
+   Plain see-through backgrounds instead (they look nearly the same over the darkened pictures). The banner's
+   slow zoom (a 10 s transform on a full-screen picture) and the blurred loading backdrop go too. */
+html.mobile *, html.mobile *::before, html.mobile *::after,
+html.tv *, html.tv *::before, html.tv *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+:is(html.mobile, html.tv):not([data-theme='kagit']):not([data-theme='sakura']) .shell.over.scrolled .topbar { background: rgba(8, 8, 11, .97); }
+html.mobile:not([data-theme='kagit']):not([data-theme='sakura']) .shell.over:not(.scrolled) .topbar { background: linear-gradient(180deg, rgba(8, 8, 11, .84) 0%, rgba(8, 8, 11, .48) 72%, rgba(8, 8, 11, 0) 100%); }
+:is(html.mobile, html.tv) .score, :is(html.mobile, html.tv) .addlist { background: rgba(10, 10, 14, .82); }
+:is(html.mobile, html.tv) .modal-back { background: rgba(0, 0, 0, .82); }
+:is(html.mobile, html.tv) .ctxmenu, :is(html.mobile, html.tv) .pmenu-pop { background: var(--surface-2); }
+:is(html.mobile, html.tv) .pill, :is(html.mobile, html.tv) .circ, :is(html.mobile, html.tv) .circ-wrap .addlist { background: rgba(18, 18, 24, .88); color: #f3f3f6; border-color: rgba(255, 255, 255, .16); }
+/* they sit on pictures: light text on every theme (the light themes made them dark on dark) */
+:is(html.mobile, html.tv) .pill svg { color: inherit; }
+:is(html.mobile, html.tv) .hero3-bg { transition: opacity .8s ease; }
+html.mobile .hero3-bg { background-position: center top; }
+:is(html.mobile, html.tv) .opening-bg { filter: none; }
+/* rows further down the page are laid out and drawn only when they come near the screen */
+/* (phone only: on a TV the remote must find the buttons in rows not drawn yet) */
+html.mobile .content section:not(.hero3) { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+/* TV: the "no AniList account" note sits at the top of the page instead of floating over the bottom row,
+   so the remote reaches it (Up from the banner's Play) */
+html.tv .acct-warn { position: relative; left: auto; bottom: auto; translate: none; z-index: 5; margin: calc(var(--top) + 12px) auto 0; width: min(1100px, calc(100% - 96px)); box-shadow: none; }
+html.tv .acct-warn + * { margin-top: 0; }
+/* TV: the banner turns by itself; its arrow buttons only got in the remote's way */
+html.tv .hero3-nav { display: none; }
+/* phone: the "no account" note is a slim strip, not a box over half the screen */
+html.mobile .acct-warn { padding: 10px 12px; gap: 8px 10px; bottom: calc(max(var(--nav-inset, 0px), env(safe-area-inset-bottom)) + 12px); }
+html.mobile .acct-warn > span { flex-basis: calc(100% - 30px); min-width: 0; font-size: .76rem; line-height: 1.35; }
+html.mobile .acct-warn .btn { padding: 6px 11px; font-size: .76rem; }
+
+/* Pickers for lists and the "exit?" question (phone and TV): a centred panel of big choices */
+.tvpick { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.72); display: grid; place-items: center; padding: 24px; animation: rise .2s ease-out; }
+.tvpick-panel { width: min(460px, 100%); max-height: 80vh; display: flex; flex-direction: column; gap: 14px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 20px; padding: 22px; box-shadow: 0 30px 90px rgba(0,0,0,.6); }
+.tvpick-panel h3 { margin: 0 4px; font: 800 1.15rem var(--display); color: var(--ink); }
+.tvpick-list { display: grid; gap: 6px; overflow-y: auto; padding: 4px; }
+.tvpick-list button, .exitask-row button { text-align: left; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font: 600 .98rem var(--body); }
+.tvpick-list button[aria-selected='true'] { border-color: var(--ink); }
+.tvpick-list button[aria-selected='true']::after { content: ' ✓'; }
+.exitask-row { display: flex; gap: 10px; justify-content: flex-end; }
+.exitask-row button { text-align: center; min-width: 110px; }
+.exitask-row button[data-a='yes'] { background: var(--ink); color: var(--bg); }
+html.tv .tvpick-list button:focus, html.tv .exitask-row button:focus { outline: none !important; background: var(--ink) !important; color: var(--bg) !important; }
+/* phone: no settings icon in the top bar (the profile menu has it), more room for search */
+html.mobile .topbar .iconbtn[aria-label="Ayarlar"] { display: none; }
+/* phone: nothing may push the page sideways (the home screen slid right and left a gap at the edge) */
+html.mobile, html.mobile body { overflow-x: clip; max-width: 100vw; overscroll-behavior-x: none; }
+html.mobile .app, html.mobile .content { max-width: 100vw; }
+/* phone: the banner keeps only score, year and episodes in one small row (genre and format chips filled
+   half the screen) */
+html.mobile .hero3 .pills { flex-wrap: nowrap; gap: 6px; overflow: hidden; }
+html.mobile .hero3 .pills button.pill { display: none; }
+html.mobile .hero3 .pills .pill { padding: 4px 10px; font-size: .8rem; min-height: 0; }
+/* phone: keep the countdown compact below the watch controls */
+html.mobile .cd-compact {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  font-size: .72rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+html.mobile[data-theme='kagit'] .d2-bg::after {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 30%, transparent), color-mix(in srgb, var(--bg) 78%, transparent) 110px, var(--bg) 650px) !important;
+}
+html.mobile[data-theme='kagit'] .detail2:not(.has-banner) .d2-bg::after {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 78%, transparent), var(--bg) 650px) !important;
+}
+/* TV sign-in QR code */
+.loginqr .dialog { padding: 28px; display: grid; justify-items: center; gap: 14px; text-align: center; max-width: 520px; }
+.loginqr svg { border-radius: 12px; }
+
+/* Mobile notifications dropdown & in-app article layout */
+html.mobile .notif-pop { right: 12px !important; width: min(92vw, 380px); background: var(--surface); }
+html.mobile .notif-scroll { max-height: 45vh; }
+html.mobile .news-grid, html.mobile .news-grid.compact { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+html.mobile .article-page { padding: 14px 14px 48px; }
+html.mobile .article-head h1 { font-size: 1.55rem; }
+html.mobile .article-body { font-size: .96rem; line-height: 1.72; }
+html.mobile .article-hero img { max-height: 260px; }
+/* TV: the bell and its popup (Haberler / AniList / MyAnimeList) are reachable with the remote; Back closes the popup */
+html.tv .iconbtn.bell { display: grid !important; }
+html.tv .notif-pop { width: 560px; max-width: calc(100vw - 48px); }
+html.tv .notif-tabs button { font-size: 1rem; padding: 14px 10px; }
+html.tv .notif-tabs button:focus, html.tv .notif-bar button:focus, html.tv .block-head .link:focus {
+  outline: none !important; background: var(--ink) !important; color: var(--bg) !important; border-radius: 10px;
+}
+html.tv .notif-row { padding: 14px 18px; }
+html.tv .notif-row:focus { outline-offset: -4px; background: rgba(var(--w), .1) !important; }
+html.tv .notif-row-txt strong { font-size: 1rem; }
+html.tv .notif-row-txt small, html.tv .notif-empty, html.tv .notif-bar-btn, html.tv .notif-bar-go { font-size: .95rem; }
+
+/* TV: "Tümü →" next to a home row's title opens its full list (focusable like the other buttons) */
+html.tv .block-head .link { display: inline-flex !important; align-items: center; padding: 6px 12px; font-size: 1rem; border-radius: 10px; }
+
+/* TV: the top bar's focus frame stays inside the top edge (it was cut off at the top of the screen) */
+html.tv .topbar :focus { outline-offset: -4px; }
+
+/* TV: text at the distance of the sofa. Moderate sizes: labels and pills at least ~0.95rem, card titles
+   ~1.05rem, the top navigation ~1.05rem. Layouts (card rows, banner, detail grid) keep their room. */
+html.tv .topnav button { font-size: 1.05rem; }
+html.tv .pill { font-size: .95rem; }
+html.tv .hero3 p { font-size: 1.1rem; }
+html.tv .meta, html.tv .card small, html.tv .cw-card small, html.tv .cw-txt small { font-size: .95rem; }
+html.tv .card h3 { font-size: 1.05rem; line-height: 1.3; }
+html.tv .cw-card strong, html.tv .cw-txt strong { font-size: 1.15rem; }
+html.tv .block-head p { font-size: 1rem; }
+html.tv .tchip { font-size: .98rem; }
+html.tv .fsel > span { font-size: .95rem; }
+html.tv .fsel select, html.tv .fsel-btn { font-size: 1.02rem; height: 48px; }
+html.tv .ep2-badge { font-size: .95rem; }
+html.tv .ep2-text strong { font-size: 1.1rem; }
+html.tv .ep2-text p { font-size: 1rem; }
+html.tv .ep2-text small { font-size: .95rem; }
+html.tv .dl-pop:popover-open {
+  inset: 0;
+  margin: auto;
+  width: min(420px, calc(100vw - 40px));
+  height: fit-content;
+  max-height: calc(100vh - 40px);
+  padding-inline: 20px;
+}
+html.tv .dl-pop::backdrop { background: rgba(0, 0, 0, .65); }
+html.tv .dl-pop button:focus,
+html.tv .hero-dl-btn:focus,
+html.tv .dl-group-head:focus {
+  outline: 3px solid #fff !important;
+  outline-offset: 3px;
+  scale: 1.03;
+}
+html.tv .d2-facts dt { font-size: .95rem; }
+html.tv .tvpick-list button, html.tv .exitask-row button { font-size: 1.1rem; }
+html.tv .tvpick-panel h3 { font-size: 1.3rem; }
+
+/* TV: Keşfet's genre grid: the chips are big enough to hit with the remote (they were 19 px tall) */
+html.tv .genregrid { gap: 8px; padding: 12px; }
+html.tv .genregrid button { min-height: 46px; padding: 10px 18px; font-size: 1.02rem; border-radius: 999px; }
+
+/* TV: the profile picker ("Kim izliyor?"): the tile in focus gets a clear ring and grows */
+html.tv .whopick-p:focus .pavatar, html.tv .whopick-p:focus-visible .pavatar {
+  outline: 4px solid var(--ink) !important; outline-offset: 6px; transform: scale(1.08);
+}
+html.tv .whopick-p:focus span:last-child { color: var(--ink); font-weight: 800; }
+/* the same ring as a class (App.tsx ProfileGate): the WebView may not have the window focus yet, and :focus does not match then */
+html.tv .whopick-p.tv-focus .pavatar { outline: 4px solid var(--ink) !important; outline-offset: 6px; transform: scale(1.08); }
+html.tv .whopick-p.tv-focus span:last-child { color: var(--ink); font-weight: 800; }
+
+
+/* ---- TV icon rail only (TvRail.tsx). Everything here is under html.tv.
+   --u is one pixel of the 1920x1080 layout: the TV's page is 2 device pixels per CSS px and zoomed .67,
+   so one unit is 1 / 1.34 CSS px. */
+html.tv { --u: calc(1px / 1.34); }
+html.tv .content { padding-left: calc(120 * var(--u)); overflow-x: hidden; }
+html.tv ::-webkit-scrollbar { display: none; }
+
+/* left icon rail: narrow when idle, the labels open up when the remote is in it (TvRail.tsx) */
+html.tv .tvrail { position: absolute; top: 0; bottom: 0; left: 0; z-index: 30; width: calc(104 * var(--u)); padding: calc(48 * var(--u)) 0 calc(56 * var(--u)); display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(90deg, rgba(8, 8, 11, .96) 0%, rgba(8, 8, 11, .8) 78%, rgba(8, 8, 11, 0) 100%); transition: width .2s ease, background .2s ease; }
+html.tv .tvrail:focus-within { width: calc(340 * var(--u)); background: linear-gradient(90deg, rgba(8, 8, 11, .98) 0%, rgba(8, 8, 11, .95) 72%, rgba(8, 8, 11, .6) 100%); }
+html.tv .tvrail > div:first-child { display: flex; flex-direction: column; gap: calc(40 * var(--u)); }
+html.tv .tvrail-nav { display: flex; flex-direction: column; }
+html.tv .tvrail-brand { margin-left: calc(24 * var(--u)); height: calc(56 * var(--u)); display: flex; align-items: center; gap: calc(22 * var(--u)); }
+html.tv .tvrail-brand .seal { width: calc(56 * var(--u)); height: calc(56 * var(--u)); flex: none; border-radius: calc(16 * var(--u)); background: linear-gradient(135deg, #e2557f 0%, #f08aa8 100%); color: #08080b; display: grid; place-items: center; font: 700 calc(30 * var(--u))/1 var(--display); box-shadow: 0 8px 24px rgba(226, 85, 127, .42), inset 0 1px 1px rgba(255, 255, 255, .45); }
+html.tv .tvrail-item, html.tv .tvrail-bell { position: relative; width: calc(64 * var(--u)); height: calc(64 * var(--u)); margin: 0 0 calc(16 * var(--u)) calc(20 * var(--u)); padding: 0; display: flex; align-items: center; justify-content: center; gap: 0; border: 0; border-radius: calc(18 * var(--u)); background: none; color: #9a9aa8; font: inherit; text-align: left; transition: width .2s ease, background .15s ease; }
+html.tv .tvrail:focus-within .tvrail-item, html.tv .tvrail:focus-within .tvrail-bell { width: calc(300 * var(--u)); justify-content: flex-start; padding-left: calc(18 * var(--u)); gap: calc(22 * var(--u)); }
+html.tv .tvrail-item:hover { color: #f3f3f6; }
+html.tv .tvrail-lbl { display: inline-block; max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; color: #f3f3f6; font: 700 calc(26 * var(--u))/1.1 var(--display); transition: opacity .15s ease, max-width .2s ease; }
+html.tv .tvrail:focus-within .tvrail-lbl { max-width: calc(220 * var(--u)); opacity: 1; }
+html.tv .tvrail-item[aria-current='page'] { background: rgba(243, 243, 246, .1); color: #f3f3f6; }
+html.tv .tvrail-item[aria-current='page']::before { content: ''; position: absolute; left: calc(-20 * var(--u)); top: calc(16 * var(--u)); width: calc(6 * var(--u)); height: calc(32 * var(--u)); border-radius: 0 6px 6px 0; background: linear-gradient(135deg, #e2557f 0%, #f08aa8 100%); box-shadow: 0 0 16px rgba(226, 85, 127, .7); }
+html.tv .tvrail-item:focus, html.tv .tvrail-bell:focus-within { outline: calc(4 * var(--u)) solid #f3f3f6 !important; outline-offset: calc(4 * var(--u)) !important; background: rgba(243, 243, 246, .14); color: #f3f3f6; }
+html.tv .tvrail-count { position: absolute; top: calc(6 * var(--u)); right: calc(8 * var(--u)); min-width: calc(30 * var(--u)); height: calc(30 * var(--u)); padding: 0 calc(6 * var(--u)); border-radius: 999px; background: linear-gradient(135deg, #e2557f 0%, #f08aa8 100%); color: #08080b; font: 800 calc(22 * var(--u))/calc(30 * var(--u)) var(--display); text-align: center; }
+html.tv .tvrail:focus-within .tvrail-count { position: static; margin-left: auto; margin-right: calc(18 * var(--u)); }
+html.tv .tvrail-bell .notif-wrap { display: contents; }
+html.tv .tvrail-bell .iconbtn.bell { width: auto; height: auto; padding: 0; background: none; color: inherit; display: flex; align-items: center; }
+html.tv .tvrail-bell .iconbtn.bell:focus { outline: none !important; }
+html.tv .tvrail .iconbtn.bell .badge { position: absolute; top: calc(-8 * var(--u)); right: calc(-14 * var(--u)); min-width: calc(30 * var(--u)); height: calc(30 * var(--u)); padding: 0 calc(6 * var(--u)); border-radius: 999px; background: linear-gradient(135deg, #e2557f 0%, #f08aa8 100%); color: #08080b; font: 800 calc(22 * var(--u))/calc(30 * var(--u)) var(--display); text-align: center; box-shadow: none; }
+html.tv .tvrail-foot { display: flex; flex-direction: column; gap: calc(24 * var(--u)); }
+html.tv .tvrail-profile { position: relative; margin-left: calc(24 * var(--u)); width: calc(56 * var(--u)); height: calc(56 * var(--u)); }
+html.tv .tvrail-profile .pmenu { width: calc(56 * var(--u)); height: calc(56 * var(--u)); }
+html.tv .tvrail-profile .pmenu-btn { width: calc(56 * var(--u)); height: calc(56 * var(--u)); border-radius: calc(16 * var(--u)); }
+html.tv .tvrail-profile .pmenu-btn:focus { outline: calc(4 * var(--u)) solid #f3f3f6 !important; outline-offset: calc(4 * var(--u)) !important; }
+html.tv .tvrail-profile .pavatar.sm { width: calc(56 * var(--u)); height: calc(56 * var(--u)); border-radius: calc(16 * var(--u)); font: 700 calc(26 * var(--u))/1 var(--display); box-shadow: none; }
+html.tv .tvrail-profile .pmenu-pop { top: auto; bottom: 0; right: auto; left: calc(96 * var(--u)); width: calc(420 * var(--u)); }
+html.tv .tvrail-profile .pmenu-item, html.tv .tvrail-profile .pmenu-head small { font-size: calc(22 * var(--u)); }
+html.tv .tvrail-profile .pmenu-item { min-height: calc(60 * var(--u)); padding: calc(10 * var(--u)) calc(16 * var(--u)); }
+html.tv .tvrail-profile .pmenu-item:focus, html.tv .tvrail-profile .pmenu-item:hover { background: #272731; }
+
+/* Phone downloads: the anime's name and size take the whole first line, the smart-download switch and
+   the buttons go below (the switch sat on top of the size text on a narrow screen) */
+html:not(.tv) .dl-group-head .dl-anime-btn { flex: 1 1 100%; min-width: 0; }
+html.mobile .dl-anime-name strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow: hidden; overflow-wrap: anywhere; }
