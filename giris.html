@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Anisaki · Giriş</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a0a0d;color:#f3f3f6;font:16px/1.5 system-ui,sans-serif}main{max-width:440px;padding:28px;text-align:center}p{color:#9b9ba8}a{color:#f3f3f6}</style>
+</head><body><main><h2 id="t">Anisaki'ye dönülüyor…</h2><p id="m"></p>
+<script>
+// Anisaki sign-in, step 2: AniList (token in the #fragment) or MyAnimeList (?code=) comes back here and the
+// sign-in goes on to the Anisaki that is waiting for it: on this device (127.0.0.1) or on the TV whose QR
+// code was scanned (its address on the home network, remembered by basla.html).
+const svc = location.hash.includes('access_token') || location.hash.includes('error') ? 'anilist' : 'mal'
+const back = location.search + location.hash
+const query = new URLSearchParams(location.search)
+const fragment = new URLSearchParams(location.hash.slice(1))
+const original = sessionStorage.getItem('anisakiTvLogin')
+sessionStorage.removeItem('anisakiTvLogin')
+history.replaceState(null, '', location.pathname)
+const fail = () => {
+  document.getElementById('t').textContent = 'Giriş tamamlanmadı'
+  document.getElementById('m').textContent = 'Girişi Anisaki uygulamasından yeniden başlat.'
+}
+async function completeTv(raw) {
+  const { to, state, key, profile, service, at } = JSON.parse(raw)
+  if (Date.now() - at >= 300000 || !/^(10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$/.test(to)) throw new Error()
+  const params = service === 'anilist' ? fragment : query
+  const value = service === 'anilist' ? params.get('access_token') : params.get('code')
+  const states = [...query.getAll('state'), ...fragment.getAll('state')]
+  if (!value || states.length !== 1 || states[0] !== state) throw new Error()
+  const bytes = Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))
+  const aes = await crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['encrypt'])
+  const iv = crypto.getRandomValues(new Uint8Array(12))
+  const body = new TextEncoder().encode(JSON.stringify({ state, profile, service, value }))
+  const encrypted = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aes, body))
+  const packet = btoa(String.fromCharCode(...iv, ...encrypted)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+  // A form submits the encrypted payload as a top-level navigation to the TV.
+  const form = document.createElement('form')
+  form.method = 'POST'
+  form.action = 'http://' + to + ':43219/tv/complete'
+  for (const [name, value] of Object.entries({ state, ciphertext: packet })) {
+    const input = document.createElement('input')
+    input.type = 'hidden'
+    input.name = name
+    input.value = value
+    form.append(input)
+  }
+  document.getElementById('t').textContent = "TV girişini tamamla"
+  const submit = document.createElement('button')
+  submit.textContent = "TV'ye gönder"
+  form.append(submit)
+  document.querySelector('main').append(form)
+}
+if (original !== null) {
+  completeTv(original).catch(fail)
+} else if (back) {
+  location.replace('http://127.0.0.1:43219/' + svc + '/callback' + back)
+} else {
+  fail()
+}
+</script></main></body></html>
